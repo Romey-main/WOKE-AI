@@ -114,7 +114,16 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]  # strip query params
 
         if path == "/" or path == "/index.html":
-            self.serve_file("index.html")
+            # Vite-built landing page; fall back to the Oracle chat app
+            # if the frontend hasn't been built yet.
+            if os.path.isfile(os.path.join(ROOT_DIR, "dist", "index.html")):
+                self.serve_file("dist/index.html")
+            else:
+                self.serve_file("oracle/index.html")
+            return
+
+        if path == "/oracle" or path == "/oracle/":
+            self.serve_file("oracle/index.html")
             return
 
         if path == "/api/market":
@@ -132,7 +141,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, {"assets": stocks + crypto, "errors": errors})
             return
 
-        # Fallback: try serving static file
+        # Fallback: built assets first (e.g. /assets/*.js), then repo files
+        if os.path.isfile(os.path.join(ROOT_DIR, "dist", path.lstrip("/"))):
+            self.serve_file("dist/" + path.lstrip("/"))
+            return
         self.serve_file(path)
 
     def do_POST(self):

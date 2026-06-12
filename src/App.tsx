@@ -30,18 +30,21 @@ const FINALE_START = chapterStart(3)
 
 const HERO_VIDEO =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4'
+const UFO_VIDEO =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_3F1FRqPuH56pWAvbwkJ1TxljVhE/hf_20260612_041857_84e79054-1777-44ed-8938-fa536d0bcd50.mp4'
+const EYE_VIDEO =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_3F1FRqPuH56pWAvbwkJ1TxljVhE/hf_20260612_042101_1ff1ad88-f6a0-4026-adf0-af8c25bb609c.mp4'
 
 /**
- * Background reels. Until dedicated Higgsfield clips are generated for the
- * later chapters, the hero reel is re-used with distinct color grades and
- * zoom directions so each chapter reads as its own shot — swap `src` per
- * chapter when new renders land.
+ * Background reels, one per act. The Awakening intentionally re-grades the
+ * hero reel (same scene, tighter look); Disclosure and All-Seeing run
+ * dedicated Higgsfield renders.
  */
 const REELS: { src: string; filter: string; zoom: 'in' | 'out' }[] = [
   { src: HERO_VIDEO, filter: 'none', zoom: 'in' },
   { src: HERO_VIDEO, filter: 'contrast(1.06) saturate(1.12) brightness(0.92)', zoom: 'out' },
-  { src: HERO_VIDEO, filter: 'hue-rotate(175deg) saturate(1.2) brightness(0.8) contrast(1.12)', zoom: 'in' },
-  { src: HERO_VIDEO, filter: 'sepia(0.55) hue-rotate(-18deg) saturate(1.7) contrast(1.18) brightness(0.78)', zoom: 'out' },
+  { src: UFO_VIDEO, filter: 'contrast(1.05) brightness(0.95)', zoom: 'in' },
+  { src: EYE_VIDEO, filter: 'contrast(1.08) saturate(1.1)', zoom: 'out' },
 ]
 
 /* ------------------------------------------------------------------ */

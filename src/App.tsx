@@ -103,26 +103,49 @@ function AnimatedHeading({
 
   const lines = text.split('\n')
 
+  const charStyle = (lineIndex: number, lineLength: number, charIndex: number): CSSProperties => ({
+    opacity: visible ? 1 : 0,
+    transform: visible ? 'translateX(0)' : 'translateX(-18px)',
+    transition: 'opacity 500ms ease, transform 500ms ease',
+    transitionDelay: `${lineIndex * lineLength * charDelay + charIndex * charDelay}ms`,
+  })
+
   return (
     <h1 className={className} style={style}>
-      {lines.map((line, lineIndex) => (
-        <span key={lineIndex} className="block">
-          {line.split('').map((char, charIndex) => (
-            <span
-              key={charIndex}
-              className="inline-block"
-              style={{
-                opacity: visible ? 1 : 0,
-                transform: visible ? 'translateX(0)' : 'translateX(-18px)',
-                transition: 'opacity 500ms ease, transform 500ms ease',
-                transitionDelay: `${lineIndex * line.length * charDelay + charIndex * charDelay}ms`,
-              }}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </span>
-          ))}
-        </span>
-      ))}
+      {lines.map((line, lineIndex) => {
+        const words = line.split(' ')
+        let charCursor = 0
+        return (
+          <span key={lineIndex} className="block">
+            {words.map((word, wordIndex) => {
+              const wordStart = charCursor
+              charCursor += word.length + 1 // +1 for the following space
+              return (
+                // words are unbreakable so lines wrap at spaces, never mid-word
+                <span key={wordIndex} className="inline-block whitespace-nowrap">
+                  {word.split('').map((char, ci) => (
+                    <span
+                      key={ci}
+                      className="inline-block"
+                      style={charStyle(lineIndex, line.length, wordStart + ci)}
+                    >
+                      {char}
+                    </span>
+                  ))}
+                  {wordIndex < words.length - 1 && (
+                    <span
+                      className="inline-block"
+                      style={charStyle(lineIndex, line.length, wordStart + word.length)}
+                    >
+                      {'\u00A0'}
+                    </span>
+                  )}
+                </span>
+              )
+            })}
+          </span>
+        )
+      })}
     </h1>
   )
 }
